@@ -32,3 +32,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0028 商品の空き状況と物理在庫の照合（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0028-availability.md)
 - [ADR-0029 顧客の複数商品カートと見積もりの再検証（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0029-customer-cart-quotes.md)
 - [ADR-0030 仮押さえの期限と複数商品の一括確保（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0030-atomic-inventory-holds.md)
+- [ADR-0031 仮押さえから支払い待ち予約を作成する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0031-pending-reservations.md)
