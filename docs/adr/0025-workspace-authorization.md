@@ -17,7 +17,7 @@ Status: Proposed / 2026-11-13
 | Chatの同期応答 | なし | Google Chatからの受信リクエストを、構成した方式の署名・発行元・サービスID・audience・有効期限で検証し、応答本文を返す。送信者とスペースをSauna側で認可する。 |
 | Chatの非同期通知 `spaces.messages.create` | `chat.bot` | 専用Chatアプリのサービスアカウント。アプリが参加し、設定で許可したスペースへの通知のみ。ユーザーとしての投稿、メッセージ履歴の読み取り、管理者承認を伴う `chat.app.*` は初期対象外。 |
 | Calendarの投影先作成と予約・シフト投影 `calendars.insert`・`events.insert/get/update/delete` | `calendar.app.created` | 連携専用のWorkspaceユーザーがOAuthに同意し、アプリが作成した専用のセカンダリカレンダーへ反映する。外部カレンダーへ反映する要件が出た場合は、所有者専用の `calendar.events.owned` を含め、対象ACLとスコープを再評価する。 |
-| Directoryの社員確認 `users.get` | `admin.directory.user.readonly` | 読み取りに必要な権限だけを持つ委任管理者のユーザーOAuth。既知のリンク対象を `admin_view` で個別照会し、`id,customerId,suspended,archived` に絞る。初回に識別子の対応付けが必要な場合のみ、検証済みIDトークンで `email_verified=true` のメールを照会に使う。組織の全件取得を既定にしない。 |
+| Directoryの社員確認 `users.get` | `admin.directory.user.readonly` | 読み取りに必要な権限だけを持つ委任管理者のユーザーOAuth。既知のリンク対象を `admin_view` で個別照会し、`id,customerId,suspended,archived,isGuestUser,deletionTime` に絞る。初回に識別子の対応付けが必要な場合のみ、検証済みIDトークンで `email_verified=true` のメールを照会に使う。組織の全件取得を既定にしない。 |
 | Groupsの所属確認 `members.hasMember` | `admin.directory.group.member.readonly` | 照会に必要な権限だけを持つ委任管理者のユーザーOAuth。許可した組織内Group IDとDirectoryユーザーIDの組だけ照会する。同一ドメイン内のネストのみ対象。 |
 | Driveの運用資料 `files.get` | `drive.file` | 権限を持つWorkspaceユーザーが当該アプリで選択したファイルのみ。Drive全体の列挙・共有変更・本文同期は初期対象外。 |
 
@@ -28,6 +28,8 @@ Status: Proposed / 2026-11-13
 - Calendarはoutboxと予約・シフトIDに対応する安定したevent IDで一方向に投影する。再試行でイベントを重複作成しない。連携には運用に必要な情報のみを渡し、Google側の変更で在庫・シフトを更新しない。Chat通知も許可スペースを絞り、利用者の個人情報や決済情報を含めない。
 
 ### SDKとRESTの境界
+
+下表は当初の調査を記録している。2026-12-13 時点の配布版、操作ごとの対応、実装済みの範囲と未採用の Gmail・Docs を含む候補は [ADR-0034](0034-google-client-coverage.md) を参照。
 
 | 対象 | 方式 |
 | --- | --- |

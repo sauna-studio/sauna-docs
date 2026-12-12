@@ -35,3 +35,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0031 仮押さえから支払い待ち予約を作成する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0031-pending-reservations.md)
 - [ADR-0032 決済開始前の在庫の定期解放（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0032-inventory-expiry.md)
 - [ADR-0033 決済開始と期限後の入金を在庫に反映する条件（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0033-checkout-attempts.md)
+- [ADR-0034 Google Cloud と Workspace のクライアント選択（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0034-google-client-coverage.md)
