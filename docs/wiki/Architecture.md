@@ -29,3 +29,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0025 Google Workspace連携の認可と資格情報（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0025-workspace-authorization.md)
 - [ADR-0026 sqlcとPostgresNIOによるproduction SQL生成](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0026-sqlc-postgresnio-queries.md)
 - [ADR-0027 商品別の課金単位と日本時間の営業日（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0027-booking-pricing-rules.md)
+- [ADR-0028 商品の空き状況と物理在庫の照合（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0028-availability.md)
