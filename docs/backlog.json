@@ -990,14 +990,13 @@
       "key": "MVP-031",
       "repo": "sauna-web",
       "title": "Web の Passkey 認証 UI を実装する",
-      "body": "WebAuthn API と Sauna の登録・ログイン・セッション API を接続する。\n\nエージェント・検証条件: 実装時は Coding Agent と独立した Review Agent を必ず並行起動し、実ビルド・テストを実行する。 認証・決済・予約競合・個人情報・施設権限に関わるため Security Review Agent も並行起動する。\n\n計画ID: C01\n対応精度: 計画グループの意図に基づく暫定対応。元Issueの題名・本文との一対一一致は未確認。",
+      "body": "WebAuthn API と Sauna の登録・ログイン・セッション API を接続する。通常の認証は sauna-studio/sauna-api#44、複数のPasskey管理は sauna-studio/sauna-api#53 に基づく。全Passkey喪失時はアクセスを拒否し、本人回復は sauna-studio/sauna-api#13 で継続する。\n\nエージェント・検証条件: 実装時は Coding Agent と独立した Review Agent を必ず並行起動し、実ビルド・テストを実行する。 認証・決済・予約競合・個人情報・施設権限に関わるため Security Review Agent も並行起動する。\n\n計画ID: C01\n対応精度: 計画グループの意図に基づく暫定対応。元Issueの題名・本文との一対一一致は未確認。",
       "acceptance": [
         "実ブラウザまたは仮想 authenticator で登録・認証・ログアウトを検証する。",
         "cancel・未対応・期限切れの UI と CSRF 対策を確認し、Google login を追加しない。"
       ],
       "dependencies": [
-        "MVP-030",
-        "MVP-009"
+        "MVP-030"
       ],
       "area": "web",
       "phase": "MVP",

@@ -82,7 +82,7 @@ C09/C10とP05–P07は横断的な表示・検証・監査・プライバシー�
 33. **MVP-015 / R04** `sauna-api` — 空き状況検索 API を実装する（依存: MVP-014）
 34. **INTEGRATION-003 / W03** `sauna-api` — Passkey 利用者と Workspace 社員 ID を紐付ける（依存: INTEGRATION-002, MVP-009）
 35. **MVP-016 / R05** `sauna-api` — 複数商品カートと見積もりを実装する（依存: MVP-015、[通常セッション #53](https://github.com/sauna-studio/sauna-api/issues/53)）
-36. **MVP-031 / C01** `sauna-web` — Web の Passkey 認証 UI を実装する（依存: MVP-030, MVP-009）
+36. **MVP-031 / C01** `sauna-web` — Web の Passkey 認証 UI を実装する（依存: MVP-030、[通常認証 PR #44](https://github.com/sauna-studio/sauna-api/pull/44)、[Passkey管理 #53](https://github.com/sauna-studio/sauna-api/issues/53)）
 37. **MVP-032 / C02** `sauna-web` — 商品・空き状況検索画面を実装する（依存: MVP-030, MVP-015）
 38. **MVP-038 / C06** `sauna-app` — Apple アプリの Passkey 認証を実装する（依存: MVP-037, MVP-009）
 39. **MVP-010 / A05** `sauna-api` — Workspace 必須の社員プロビジョニングを実装する（依存: INTEGRATION-003）
