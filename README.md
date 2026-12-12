@@ -14,7 +14,7 @@ Sauna Studio architecture, ADRs, and development documentation
 
 Markdownリンク・ADR整合性・backlogのキーと依存関係を検証する。Wiki反映前にGitHub側の実際の内容を確認する。
 
-初期PRは開発基盤のみを追加します。CIはRepository policy検査を実行し、業務機能の実装や動作検証はまだ含みません。
+[計画別の進捗と依存関係](docs/PLAN_STATUS.md) と [ローカル検証の記録・集計の更新手順](docs/LOCAL_PROGRESS.md) を参照してください。
 
 [AGENTS.md](AGENTS.md) と [CONTRIBUTING.md](CONTRIBUTING.md) に従い、Issueの依存関係を満たしてから独立Review Agentを並行起動して実装します。共通規則適用元: [sauna-studio/.github@075c6695309d](https://github.com/sauna-studio/.github/tree/075c6695309d28baad2dc1391d7d3821b81142cc)。
 

@@ -1,6 +1,37 @@
-# ローカル開発状況 — 2026-11-01
+# 開発と検証の記録
 
-## 実装した基盤
+## 2026-12-13 の確認範囲
+
+9リポジトリの進捗は[計画別の完了状況と未完了の前提](PLAN_STATUS.md)で確認できます。対象はMVP、開発基盤、Workspace、Chat・MCPです。計画単位で未完了でも、外部サービスを使わず検証できる範囲は個別のIssueで進めています。
+
+| 領域 | 確認できたことと証跡 | 残る確認 |
+| --- | --- | --- |
+| 顧客の予約 | [Web #59](https://github.com/sauna-studio/sauna-web/pull/59) でテントの張数変更と再見積もりを検証。仮想Passkey・ローカルAPI・使い捨てPostgreSQL 18で宿泊と翌日のサウナを予約し、別タブから決済前に取り消して全割当の解放を確認 | 決済後の予約管理、スタッフとの会話、実機・支援技術 |
+| 支払いと返金 | [API #120](https://github.com/sauna-studio/sauna-api/pull/120) で模擬応答の通貨と決済IDを照合。[API #123](https://github.com/sauna-studio/sauna-api/pull/123) のローカル試験で署名、再送期限、逆順応答を確認 | Stripe実接続、イベントの重複排除、確定処理、施設ごとの取消規定 |
+| 社員資格 | [Automation #43](https://github.com/sauna-studio/sauna-automation/pull/43) でDirectoryの模擬応答から合成ストアまで検証。不明な応答では失効させず、非所属が確定した場合の監査は1回 | 実テナントの権限・資格情報、施設の認可と永続化 |
+| Passkey | [API #114](https://github.com/sauna-studio/sauna-api/pull/114) で期限切れから24時間の保持と競合を使い捨てDBで検証 | 本番のRPとOrigin、既存DBへの適用、全Passkey喪失時の本人確認と回復 |
+| 開発基盤 | [共通基盤 #46](https://github.com/sauna-studio/.github/pull/46) でPythonとActionsのCodeQL検査を確認。従来の分類で比較を維持 | Swiftと残りのリポジトリの検査範囲 |
+
+各PRに個別の実行結果とレビュー記録があります。顧客・スタッフ双方の全シナリオ、本番環境の復旧、実際の請求と返金を含む受け入れは終わっていません。[リリース判定 Q05](https://github.com/sauna-studio/sauna-docs/issues/4) は継続中です。
+
+## 進捗表を更新する
+
+Python 3.11以降と、対象リポジトリを読み取れるGitHub CLIを使います。引数には共通基盤の [Issue対応表](https://github.com/sauna-studio/.github/blob/main/docs/provisioning-results.json) のローカルパスを渡します。
+
+```sh
+python3 scripts/plan_report.py ../sauna-github/docs/provisioning-results.json
+python3 -m unittest discover -s scripts -v
+```
+
+最初のコマンドはGitHubからIssueの状態と依存先を読み、照合後に `docs/PLAN_STATUS.md` を更新します。複数回の取得中にIssueの状態が変わり得るため、リリース判定時に再取得します。テストは外部接続不要です。
+
+---
+
+## 2026-11-01 時点の記録
+
+以下は当時のローカル環境と検証の記録です。
+
+### 実装した基盤
 
 - sauna-api: Hummingbird実HTTPサーバ、OpenAPI生成契約、PostgresNIOローカル接続pool/診断、Apple container build/runとPostgreSQL18。
 - sauna-web: 指定Bun/Svelte5スタック、Vintage/Pumpkin切替、非PII人数preview、生成OpenAPI型。
@@ -9,7 +40,7 @@
 
 今回の変更はcodex/*ローカルブランチに保存し、push・新規PR・GitHub Actions・本番deployは実施していない。以前完了したGitHub基盤と今回のローカル検証は区別する。
 
-## アクセス
+### アクセス
 
 - API: http://127.0.0.1:8080/health と /version
 - 利用者Web: http://127.0.0.1:5173
@@ -18,7 +49,7 @@
 
 起動中processを終了した後の再起動手順は各repoのdocs/LOCAL_DEVELOPMENT.mdを参照する。Webのpreviewは予約・決済の完了を意味しない。
 
-## 検証
+### 検証
 
 APIはhost Swift25tests（実DB4件を含む）、Python16testsとOpenAPI4examples、Apple containerのLinux release build/testを実施。Linuxはsecretを渡さずDB4件をskipし21件成功。実HTTP、SIGTERM、DB停止/再起動、timeout/cancelと回復も確認した。
 
@@ -26,19 +57,19 @@ APIはhost Swift25tests（実DB4件を含む）、Python16testsとOpenAPI4exampl
 
 DB passwordはユーザーが明示許可したローカル専用値のみ生成し、Git除外の私有ファイルに保存。値は記録しない。他のAPIキー・秘密鍵は要求も生成もしていない。
 
-## ライブラリ方針と次の作業
+### ライブラリ方針と次の作業
 
 公式のHummingbird/PostgresNIO/Swift OpenAPI、SvelteKitと指定Web libraryを利用。現時点でforkが必要な上流不具合は見つかっていない。必要になったら再現テスト、最小fork差分、固定revision、上流PRの順に追跡する。
 
 業務schemaとAtlas migration、施設境界のDB制約・統合テストを追加した（ADR0008）。次はCI接続と認証済tenant context/API認可へ進む。Passkey、予約競合、Stripe、Workspaceは未実装。外部credentialが必要になった時点で確認する。Safari実機/iOS、リモートCI、本番環境は今回未検証。
 
-## schema/migration追加段階
+### schema/migration追加段階
 
 API Issue8/9のDB部分として6業務table、Atlas CE1.3.0の初回forward-only migration、trusted Git baselineの改変拒否、pglast8.7 ASTのDDL guardを実装。空replay DBへ適用/再適用、実drift列の検出/自動修復なし、実app接続SQL21拒否を成功。開発DBへ適用後のhost Swift25tests、Python26testsとOpenAPI4examplesも成功した。独立Review/Securityの未解決blocking指摘なし。
 
 新しいcredentialは生成せず、承認済みlocal DB passwordをprivate一時configで利用した。app roleはDDL/owner/admin membership権限なし。複合FKによる越境参照拒否と、まだ未実装の施設別閲覧/操作認可を区別する。GitHub CIには未接続であり、Issue8/9全体は完了扱いにしていない。
 
-## 施設アクセス・challenge段階
+### 施設アクセス・challenge段階
 
 API Issue9のquery層とIssue10のchallenge基盤を追加。外部から生成/JSON decodeできないVerifiedSubjectと、各SQLで施設/active membership/roleを再検査するFacilityStoreを実装した。認証済subjectのproducerはまだなく、業務HTTPは公開していない。
 
@@ -48,7 +79,7 @@ PostgreSQL challenge tableと原子的consumeを追加し、CSPRNG nonceとSHA-2
 
 最終sourceのApple container/Linux release build/testも成功（24成功、secretを渡さないDB14件はskip）。API新imageの再起動後health/versionを実HTTPで確認した。上流WebAuthn評価はbeta1で38、修正済main固定SHAで63tests成功し、互換修正が既に本家にあるため重複forkなし。Sauna依存へは未追加。
 
-## blindlog-api参照の固定
+### blindlog-api参照の固定
 
 user指定blindlog-api@82a13ed73fff44984e8954781d669cf8320883eaのPackage/Sources/lockを基準にした構成・依存/fork評価をsauna-api/docs/BLINDLOG_REFERENCE.mdへ記録。自前production6targetsへ同じ厳格compiler設定を適用し、public/direct importsを修正。host build/実DB38testsとsubject境界scriptが成功、独立Review/Securityのblocking指摘なし。依存は無差別に追加せず、認証/型付きSQL/OTel等の採用評価の起点とする。ADR0010とWiki索引へ反映済み。今回もlocal-only。
 
