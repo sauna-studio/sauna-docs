@@ -22,4 +22,4 @@ Status: Proposed / 2026-12-12
 
 予約明細の課金数量から席や設備は特定できない。予約に伴う占有は対応する割当で表し、物理割当を持たない予約明細の数量を別に減算しない。[仮押さえ作成 #21](https://github.com/sauna-studio/sauna-api/issues/21) と [予約集約 #22](https://github.com/sauna-studio/sauna-api/issues/22) で、期限切れ割当の解放、販売可否の再検証、予約との対応付けと期限の扱いをトランザクションで保証する。検索だけでは未解放の行に対するDB排他を解除しない。確定した予約は有効期限で解放されないようにし、取消時には割当を解放する。
 
-営業設定や停止の書込み、既存予約への対応は [設定管理 #30](https://github.com/sauna-studio/sauna-api/issues/30) と [設備停止・臨時閉鎖 #31](https://github.com/sauna-studio/sauna-api/issues/31) で扱う。今回のアプリロールは新しい4テーブルに対して読み取りだけを許可し、テスト用の書込みは使い捨てDBに限定する。
+営業設定や停止の書込み、既存予約への対応は [設定管理 #30](https://github.com/sauna-studio/sauna-api/issues/30) と [設備停止・臨時閉鎖 #31](https://github.com/sauna-studio/sauna-api/issues/31) で扱う。当初のアプリロールは新しい4テーブルに対して読み取りだけを許可した。[ADR-0030](0030-atomic-inventory-holds.md) で仮押さえの期限を追加する権限を与え、支払い待ち以降の割当を期限だけで解放しないように変更する。

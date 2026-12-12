@@ -31,3 +31,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0027 商品別の課金単位と日本時間の営業日（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0027-booking-pricing-rules.md)
 - [ADR-0028 商品の空き状況と物理在庫の照合（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0028-availability.md)
 - [ADR-0029 顧客の複数商品カートと見積もりの再検証（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0029-customer-cart-quotes.md)
+- [ADR-0030 仮押さえの期限と複数商品の一括確保（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0030-atomic-inventory-holds.md)
