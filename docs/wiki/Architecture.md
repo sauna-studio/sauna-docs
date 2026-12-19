@@ -51,3 +51,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0047 取消を受理したときの割当を保存し、同じ設備と座席だけを解放する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0047-cancellation-allocation-snapshot.md)
 - [ADR-0048 返金 ID を両方の返金経路で一つの予約と決済に固定する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0048-shared-refund-identity.md)
 - [ADR-0049 確定予約の返金は送信を一度だけ許可し、不明な結果を照会で回復する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0049-confirmed-refund-dispatch.md)
+- [ADR-0050 MVPの全体取消は最初の利用開始の24時間前を返金期限とする（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0050-mvp-cancellation-policy.md)
