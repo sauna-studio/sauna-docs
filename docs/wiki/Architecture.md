@@ -46,3 +46,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0042 期限内の入金で予約を一度だけ確定する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0042-checkout-confirmation.md)
 - [ADR-0043 入金の確定処理に施設ごとの専用接続を使う（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0043-checkout-confirmation-authority.md)
 - [ADR-0044 成功通知が届かない期限内入金を個別に照会する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0044-checkout-event-recovery.md)
+- [ADR-0045 予約作成時に施設の取消規定を固定する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0045-reservation-cancellation-terms.md)
