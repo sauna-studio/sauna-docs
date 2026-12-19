@@ -6,6 +6,7 @@
 
 | 対象 | 確認できたこと | 残る確認 |
 | --- | --- | --- |
+| 期限以降の入金の全額返金 | [API #142](https://github.com/sauna-studio/sauna-api/issues/142) の模擬通信と隔離 DB で、部分返金の確認後に古い応答が来ても再送を止め、保留中に請求が変われば在庫を維持することを確認。[ADR-0040](adr/0040-stripe-refund-verification.md) に記録 | [#24](https://github.com/sauna-studio/sauna-api/issues/24) の実接続、[#26](https://github.com/sauna-studio/sauna-api/issues/26) の保留と失敗の手動復旧 |
 | Checkout の作成と再取得 | [API #140](https://github.com/sauna-studio/sauna-api/pull/140) で注文の参照値、同じキーでの再送、失効と入金の競合を模擬通信で検証。失効要求で入金が判明し、再照会が失敗した後も決済 ID と5件の割当を保持 | [#24](https://github.com/sauna-studio/sauna-api/issues/24) の実接続と決済成立時刻の確認 |
 | 決済画面の復旧 | [API #141](https://github.com/sauna-studio/sauna-api/issues/141) の模擬一覧で完了を検出後、通信断と古い未払い応答を経ても5件の割当を維持。注文と照合して画面 ID を保存し、署名付きの通知を再送して決済 ID を補完 | [#26](https://github.com/sauna-studio/sauna-api/issues/26) の実運用での照会範囲と手動復旧 |
 | Passkey | [API #138](https://github.com/sauna-studio/sauna-api/pull/138) で2種類の合成 HTTPS origin と仮想認証器を使い、DB から別々に発行したチャレンジによる登録と署名の検証、別 RP・別 origin・再利用の拒否を確認。ローカル HTTP の Cookie 名と DB の origin も照合 | [#10](https://github.com/sauna-studio/sauna-api/issues/10) の実ドメインと所有の確認、既存 DB での期限切れ行の削除運用、実機検証 |
