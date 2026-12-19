@@ -1,5 +1,19 @@
 # 開発と検証の記録
 
+## 2026-12-19 の確認範囲
+
+[計画別の進捗](PLAN_STATUS.md) は全87件中26件、うちMVPは50件中17件が完了。今回の決済と検証環境の変更は追加の作業Issueで追跡しており、親計画の実接続やリリース判定は残っています。
+
+| 対象 | 確認できたこと | 残る確認 |
+| --- | --- | --- |
+| 入金通知 | [API #126](https://github.com/sauna-studio/sauna-api/pull/126) で署名付きの同じ通知を8件並行で渡し、受領を1件だけ保存。後から届く古い未払い情報で在庫を戻さないことを確認 | [#25](https://github.com/sauna-studio/sauna-api/issues/25) の実受信先、鍵管理、予約確定の権限と処理 |
+| 失効と返金 | [API #128](https://github.com/sauna-studio/sauna-api/pull/128) で返金の検索中に別の照合が保存した結果を確認し、重複要求を抑止。[API #132](https://github.com/sauna-studio/sauna-api/pull/132) で失効前に入金と期限を再確認 | [#24](https://github.com/sauna-studio/sauna-api/issues/24) の Stripe テスト環境との実接続、決済成立時刻の取得と照合 |
+| 通知が届かない決済 | [API #133](https://github.com/sauna-studio/sauna-api/pull/133) のローカル試験で、指定した1施設の未照合分を最大32件ずつ巡回。返金の応答を失った後、保存したキーから保留を確認し、再送せずに成功を確認してから全5割当を解放 | [#134](https://github.com/sauna-studio/sauna-api/issues/134) の返金履歴と [#26](https://github.com/sauna-studio/sauna-api/issues/26) の運用環境での起動・監査・手動復旧 |
+| 検証環境 | [API #129](https://github.com/sauna-studio/sauna-api/pull/129) で使い捨てVMの時刻変更を検知してから試験を開始。観測の有無を変えて両方の実行で通常268件と別VMの監査用1件が成功 | [#111](https://github.com/sauna-studio/sauna-api/issues/111) で過去の失敗と上流の修正を追跡。過去の全事例の原因は未確定 |
+| コード検査 | [12月14日の週次 CodeQL](https://github.com/sauna-studio/.github/issues/6#issuecomment-7861694022) で設定済みの7リポジトリが解析とアップロードに成功。該当コミットの解析対象内で検出0件 | Swift 本体、Svelte コンポーネント全体、Markdown、未設定の2リポジトリの検査範囲 |
+
+決済試験には模擬ゲートウェイと使い捨ての PostgreSQL 18 を使いました。通常のサーバーでは決済を有効にしていません。[MVP のリリース判定](https://github.com/sauna-studio/sauna-docs/issues/4) は継続中です。
+
 ## 2026-12-13 の確認範囲
 
 9リポジトリの進捗は[計画別の完了状況と未完了の前提](PLAN_STATUS.md)で確認できます。対象はMVP、開発基盤、Workspace、Chat・MCPです。計画単位で未完了でも、外部サービスを使わず検証できる範囲は個別のIssueで進めています。
