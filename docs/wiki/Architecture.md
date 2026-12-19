@@ -41,3 +41,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0037 通知が届かない決済を施設ごとに再照会する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0037-checkout-reconciliation.md)
 - [ADR-0038 期限以降の入金から返金結果までの履歴（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0038-checkout-refund-history.md)
 - [ADR-0039 Stripe の決済画面とサーバーの注文を照合する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0039-stripe-checkout-sessions.md)
+- [ADR-0040 期限以降の入金に対する全額返金の照合（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0040-stripe-refund-verification.md)
