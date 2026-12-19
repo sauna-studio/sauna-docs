@@ -2,10 +2,12 @@
 
 ## 2026-12-19 の確認範囲
 
-[計画別の進捗](PLAN_STATUS.md) は全87件中26件、うちMVPは50件中17件が完了。今回の決済、Web、検証環境の変更は追加の作業Issueで追跡しており、親計画の実接続やリリース判定は残っています。
+[計画別の進捗](PLAN_STATUS.md) は全87件中26件、うちMVPは50件中17件が完了。今回の認証、決済、Web、検証環境の変更は追加の作業Issueで追跡しており、親計画の実接続やリリース判定は残っています。
 
 | 対象 | 確認できたこと | 残る確認 |
 | --- | --- | --- |
+| Checkout の作成と再取得 | [API #140](https://github.com/sauna-studio/sauna-api/pull/140) で注文の参照値、同じキーでの再送、失効と入金の競合を模擬通信で検証。失効要求で入金が判明し、再照会が失敗した後も決済 ID と5件の割当を保持 | [#24](https://github.com/sauna-studio/sauna-api/issues/24) の実接続、画面 ID 不明時の検索と決済成立時刻の確認 |
+| Passkey | [API #138](https://github.com/sauna-studio/sauna-api/pull/138) で2種類の合成 HTTPS origin と仮想認証器を使い、DB から別々に発行したチャレンジによる登録と署名の検証、別 RP・別 origin・再利用の拒否を確認。ローカル HTTP の Cookie 名と DB の origin も照合 | [#10](https://github.com/sauna-studio/sauna-api/issues/10) の実ドメインと所有の確認、既存 DB での期限切れ行の削除運用、実機検証 |
 | 入金通知 | [API #126](https://github.com/sauna-studio/sauna-api/pull/126) で署名付きの同じ通知を8件並行で渡し、受領を1件だけ保存。後から届く古い未払い情報で在庫を戻さないことを確認 | [#25](https://github.com/sauna-studio/sauna-api/issues/25) の実受信先、鍵管理、予約確定の権限と処理 |
 | 失効と返金 | [API #128](https://github.com/sauna-studio/sauna-api/pull/128) で返金の検索中に別の照合が保存した結果を確認し、重複要求を抑止。[API #132](https://github.com/sauna-studio/sauna-api/pull/132) で失効前に入金と期限を再確認 | [#24](https://github.com/sauna-studio/sauna-api/issues/24) の Stripe テスト環境との実接続、決済成立時刻の取得と照合 |
 | 通知が届かない決済 | [API #133](https://github.com/sauna-studio/sauna-api/pull/133) のローカル試験で、指定した1施設の未照合分を最大32件ずつ巡回。返金の応答を失った後、保存したキーから保留を確認し、再送せずに成功を確認してから全5割当を解放 | [#26](https://github.com/sauna-studio/sauna-api/issues/26) の運用環境での起動と手動復旧 |
