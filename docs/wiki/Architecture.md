@@ -38,3 +38,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0034 Google Cloud と Workspace のクライアント選択（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0034-google-client-coverage.md)
 - [ADR-0035 Passkey チャレンジと未完了の初回登録の保持期間（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0035-passkey-challenge-retention.md)
 - [ADR-0036 Checkout 通知の再送と入金照合中の在庫保護（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0036-checkout-event-receipts.md)
+- [ADR-0037 通知が届かない決済を施設ごとに再照会する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0037-checkout-reconciliation.md)
