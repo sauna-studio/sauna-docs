@@ -2,7 +2,7 @@
 
 ## 2026-12-19 の確認範囲
 
-[計画別の進捗](PLAN_STATUS.md) は全87件中26件、うちMVPは50件中17件が完了。今回の決済と検証環境の変更は追加の作業Issueで追跡しており、親計画の実接続やリリース判定は残っています。
+[計画別の進捗](PLAN_STATUS.md) は全87件中26件、うちMVPは50件中17件が完了。今回の決済、Web、検証環境の変更は追加の作業Issueで追跡しており、親計画の実接続やリリース判定は残っています。
 
 | 対象 | 確認できたこと | 残る確認 |
 | --- | --- | --- |
@@ -10,11 +10,25 @@
 | 失効と返金 | [API #128](https://github.com/sauna-studio/sauna-api/pull/128) で返金の検索中に別の照合が保存した結果を確認し、重複要求を抑止。[API #132](https://github.com/sauna-studio/sauna-api/pull/132) で失効前に入金と期限を再確認 | [#24](https://github.com/sauna-studio/sauna-api/issues/24) の Stripe テスト環境との実接続、決済成立時刻の取得と照合 |
 | 通知が届かない決済 | [API #133](https://github.com/sauna-studio/sauna-api/pull/133) のローカル試験で、指定した1施設の未照合分を最大32件ずつ巡回。返金の応答を失った後、保存したキーから保留を確認し、再送せずに成功を確認してから全5割当を解放 | [#26](https://github.com/sauna-studio/sauna-api/issues/26) の運用環境での起動と手動復旧 |
 | 返金履歴 | [API #135](https://github.com/sauna-studio/sauna-api/pull/135) の試験で、返金開始の記録に失敗したら要求を送らず、結果の記録に失敗したら在庫を保持して再照会。保留中に返金 ID が変われば古い応答を拒否 | [#36](https://github.com/sauna-studio/sauna-api/issues/36) の操作主体・拒否の記録、改ざん対策、閲覧と保持 |
-| Web の依存更新 | 顧客 Web の [Lucide](https://github.com/sauna-studio/sauna-web/pull/68)、[Node 型](https://github.com/sauna-studio/sauna-web/pull/69)、[shadcn-svelte](https://github.com/sauna-studio/sauna-web/pull/70) を合わせた状態で単体245件と Playwright 76件が成功。管理 Web の現行構成では単体70件と Playwright 22件が成功 | [TypeScript 7 の再検証](https://github.com/sauna-studio/sauna-web/issues/35#issuecomment-7862533660)。両アプリで7.0.2は型検査、7.1.2は Bun の同期処理・lint・型生成で失敗し、6.0.3を維持 |
-| 検証環境 | [API #129](https://github.com/sauna-studio/sauna-api/pull/129) で使い捨てVMの時刻変更を検知してから試験を開始。観測の有無を変えて両方の実行で通常268件と別VMの監査用1件が成功 | [#111](https://github.com/sauna-studio/sauna-api/issues/111) で過去の失敗と上流の修正を追跡。過去の全事例の原因は未確定 |
+| Web の依存更新 | 顧客 Web の [Lucide](https://github.com/sauna-studio/sauna-web/pull/68)、[Node 型](https://github.com/sauna-studio/sauna-web/pull/69)、[shadcn-svelte](https://github.com/sauna-studio/sauna-web/pull/70) を合わせた状態で単体245件と Playwright 76件が成功。同時点の管理 Web では単体70件と Playwright 22件が成功 | [TypeScript 7 の再検証](https://github.com/sauna-studio/sauna-web/issues/35#issuecomment-7862533660)。両アプリで7.0.2は型検査、7.1.2は Bun の同期処理・lint・型生成で失敗し、6.0.3を維持 |
+| Web の操作 | [人数プレビュー](https://github.com/sauna-studio/sauna-web/pull/72) は Firefox の再読み込みで2人に戻る。[カート](https://github.com/sauna-studio/sauna-web/pull/75) は WebKit で仮押さえの応答が途切れても結果へフォーカスが移り、待機中に選び直した入力欄は維持 | [実機と支援技術](https://github.com/sauna-studio/sauna-web/issues/7) での確認、未実装の業務画面 |
+| 検証環境 | [API #129](https://github.com/sauna-studio/sauna-api/pull/129) で使い捨て VM の時刻変更を確認。[API #136](https://github.com/sauna-studio/sauna-api/pull/136) で、ポートの使用中を示す `EADDRINUSE` の場合に限り、最大35秒間再試行。PostgreSQL 18 の通常294件と別 VM の制限ロール1件を続けて2組実行し、両方成功 | [#111](https://github.com/sauna-studio/sauna-api/issues/111) で過去の失敗と上流の修正を追跡。過去の全事例の原因は未確定 |
 | コード検査 | [12月14日の週次 CodeQL](https://github.com/sauna-studio/.github/issues/6#issuecomment-7861694022) で設定済みの7リポジトリが解析とアップロードに成功。該当コミットの解析対象内で検出0件 | Swift 本体、Svelte コンポーネント全体、Markdown、未設定の2リポジトリの検査範囲 |
 
 決済試験には模擬ゲートウェイと使い捨ての PostgreSQL 18 を使いました。通常のサーバーでは決済を有効にしていません。[MVP のリリース判定](https://github.com/sauna-studio/sauna-docs/issues/4) は継続中です。
+
+### Web の追加検証
+
+[利用者 Web](https://github.com/sauna-studio/sauna-web/pull/77) と [管理 Web](https://github.com/sauna-studio/sauna-admin-web/pull/57) に、既定の Chromium と分けて WebKit と Firefox を実行する設定を追加しました。以下は配色修正後の成功件数です。macOS 27.3、Bun 1.4.4、Playwright 1.66.0 を使いました。
+
+| 対象 | 単体 | Chromium 160 | WebKit 27.2 | Firefox 162 |
+| --- | ---: | ---: | ---: | ---: |
+| [利用者 Web](https://github.com/sauna-studio/sauna-web/pull/78) | 245 | 90 | 90 | 45 |
+| [管理 Web](https://github.com/sauna-studio/sauna-admin-web/pull/59) | 70 | 26 | 26 | 13 |
+
+公開画面の試験では Chromium と WebKit は PC・モバイル幅の合計、Firefox は PC の件数です。認証操作には合成応答を使いました。別に、PC の3エンジンでホームとログイン画面の文字や入力枠を測定しました。対象の色と状態の延べ78組のうち、通常文字4.5、入力枠3のコントラスト比を下回る組み合わせが39組から0組に減りました。[測定対象と手順](https://github.com/sauna-studio/sauna-web/issues/7#issuecomment-7863188338) の範囲に限ります。
+
+[ローカル API](https://github.com/sauna-studio/sauna-api/pull/136)、使い捨て PostgreSQL 18、Chromium の仮想認証器を使った別の結合試験は利用者3件、管理2件が成功しました。利用者がテントの張数を変更して再見積もりし、別タブで決済前に取り消した後、DB で割当5件の解放と有効分0件を確認しました。対象のテスト施設では、決済試行と返金履歴のレコードがそれぞれ0件でした。管理 Web ではスタッフ本人の Passkey 管理を確認しました。社員の所属と施設ごとの業務権限は未検証です。
 
 ## 2026-12-13 の確認範囲
 
