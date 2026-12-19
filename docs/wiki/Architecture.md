@@ -44,3 +44,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0040 期限以降の入金に対する全額返金の照合（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0040-stripe-refund-verification.md)
 - [ADR-0041 複数の API で Passkey の試行回数を共有する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0041-passkey-request-windows.md)
 - [ADR-0042 期限内の入金で予約を一度だけ確定する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0042-checkout-confirmation.md)
+- [ADR-0043 入金の確定処理に施設ごとの専用接続を使う（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0043-checkout-confirmation-authority.md)
