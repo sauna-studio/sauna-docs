@@ -54,3 +54,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0050 MVPの全体取消は最初の利用開始の24時間前を返金期限とする（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0050-mvp-cancellation-policy.md)
 - [ADR-0051 確定予約の試算・取消申請・受理結果の照会を分ける（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0051-customer-cancellation-http.md)
 - [ADR-0052 Passkey の公開鍵を読む取引を署名検証専用の接続に分ける（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0052-passkey-assertion-roles.md)
+- [ADR-0053 Workspace の紐付け開始はスタッフ用のセッションと新しい Passkey 署名で一度だけ許可する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0053-workspace-link-authorization.md)
