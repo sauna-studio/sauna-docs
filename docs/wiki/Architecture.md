@@ -49,3 +49,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0045 予約作成時に施設の取消規定を固定する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0045-reservation-cancellation-terms.md)
 - [ADR-0046 予約確定後の取消・返金・在庫解放を同じ申請に結び付ける（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0046-confirmed-cancellation-history.md)
 - [ADR-0047 取消を受理したときの割当を保存し、同じ設備と座席だけを解放する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0047-cancellation-allocation-snapshot.md)
+- [ADR-0048 返金 ID を両方の返金経路で一つの予約と決済に固定する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0048-shared-refund-identity.md)
