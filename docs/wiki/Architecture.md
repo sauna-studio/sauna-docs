@@ -58,3 +58,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0054 本人の予約履歴では予約、決済、返金と再確認の要否を分けて示す（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0054-customer-reservation-history.md)
 - [ADR-0055 設備停止と臨時閉鎖は施設の管理者が登録し、既存予約を自動では取り消さない（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0055-inventory-block-management.md)
 - [ADR-0056 商品の単価は現在値と版番号を照合して変更し、変更前後を追記する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0056-product-price-changes.md)
+- [ADR-0057 営業日と販売規則は商品ごとの版番号で照合し、既存の予約を変えずに設定する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0057-product-schedule-changes.md)
