@@ -57,3 +57,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0053 Workspace の紐付け開始はスタッフ用のセッションと新しい Passkey 署名で一度だけ許可する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0053-workspace-link-authorization.md)
 - [ADR-0054 本人の予約履歴では予約、決済、返金と再確認の要否を分けて示す（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0054-customer-reservation-history.md)
 - [ADR-0055 設備停止と臨時閉鎖は施設の管理者が登録し、既存予約を自動では取り消さない（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0055-inventory-block-management.md)
+- [ADR-0056 商品の単価は現在値と版番号を照合して変更し、変更前後を追記する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0056-product-price-changes.md)
