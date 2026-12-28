@@ -35,3 +35,7 @@ READ COMMITTEDのstatement snapshotで、次のstatementより前にcommit済み
 独立Review/Security Review、実build/test、必須CI、GitHub Codexの指摘対応と最新HEAD再レビュー後にマージする。通常CIにおけるDB非接続テストのskipは、ローカル実DB検証と区別する。Atlas replay/drift CI、Workspace所属認可、本番公開、公開商品カタログ、管理画面の完成を意味しない。
 
 WikiのArchitecture索引はsourceとして更新し、別repositoryへの公開実施とは区別する。
+
+## 追記（2026-12-28）
+
+[ADR-0058](0058-product-settings-changes.md) は、この ADR のうち商品名を変える `PATCH` だけを置き換える。ほかの決定は変えない。
