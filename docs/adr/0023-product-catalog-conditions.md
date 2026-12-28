@@ -33,3 +33,7 @@ helperは秘密情報を読む前にschemaをPostgreSQL ASTで検査する。psq
 四種類と二施設のfixtureで公開・draft・kind filter、一覧・詳細、role/session/CSRF、不正条件・kind変更・複合FK・拒否時の不変性を実HTTP/PostgreSQLで確認する。実行結果はAPI PRへ記録し、文書の提案だけで検証完了としない。
 
 後続Issue17の在庫、Issue18の価格・営業日・時間帯、Issue19以降の空き状況・予約・決済はこのカタログだけでは完成しない。実施設の値や課金方針を架空のfixtureから本番設定へ転用しない。
+
+## 追記（2026-12-28）
+
+[ADR-0058](0058-product-settings-changes.md) は、この ADR のうち利用条件と公開状態を変える `PUT` だけを置き換える。ほかの決定は変えない。
