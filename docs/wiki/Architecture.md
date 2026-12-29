@@ -61,3 +61,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0057 営業日と販売規則は商品ごとの版番号で照合し、既存の予約を変えずに設定する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0057-product-schedule-changes.md)
 - [ADR-0058 商品名・利用条件・公開状態は一つの操作で照合して変更し、記録しない操作を廃止する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0058-product-settings-changes.md)
 - [ADR-0059 施設都合の取消はオーナーか管理者が予約ごとに判断し、支払額の全額を返金する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0059-facility-cancellation.md)
+- [ADR-0060 スタッフの勤務予定と休暇は施設の権限者が登録し、変更の履歴を残す（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0060-staff-shifts.md)
