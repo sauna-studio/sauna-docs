@@ -63,3 +63,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0059 施設都合の取消はオーナーか管理者が予約ごとに判断し、支払額の全額を返金する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0059-facility-cancellation.md)
 - [ADR-0060 スタッフの勤務予定と休暇は施設の権限者が登録し、変更の履歴を残す（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0060-staff-shifts.md)
 - [ADR-0061 予約ごとの会話を保存し、施設のスタッフ全員が対応する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0061-booking-messages.md)
+- [ADR-0062 手作業で対応した返金を記録し、その間は自動の返金を始めない（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0062-refund-resolutions.md)
