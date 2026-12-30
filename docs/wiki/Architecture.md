@@ -65,3 +65,4 @@ ADRを変更したPRではこの索引とsauna-docsへの導線も更新する�
 - [ADR-0061 予約ごとの会話を保存し、施設のスタッフ全員が対応する（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0061-booking-messages.md)
 - [ADR-0062 手作業で対応した返金を記録し、その間は自動の返金を始めない（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0062-refund-resolutions.md)
 - [ADR-0063 手作業で対応した取消の予約枠は、施設の決定を受けて解放の処理が空ける（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0063-decided-seat-release.md)
+- [ADR-0064 返金の成功を記録した後も、期間を決めて照会を続ける（提案）](https://github.com/sauna-studio/sauna-docs/blob/main/docs/adr/0064-later-refund-checks.md)
